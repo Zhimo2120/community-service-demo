@@ -1,0 +1,208 @@
+{
+  "pages": [
+    {
+      "path": "pages/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/register",
+      "style": {
+        "navigationBarTitleText": "注册"
+      }
+    },
+    {
+      "path": "pages/index",
+      "style": {
+        "navigationBarTitleText": "爱心超市",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/work/index",
+      "style": {
+        "navigationBarTitleText": "工作台"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/avatar/index",
+      "style": {
+        "navigationBarTitleText": "修改头像",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/info/index",
+      "style": {
+        "navigationBarTitleText": "个人信息",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/info/edit",
+      "style": {
+        "navigationBarTitleText": "编辑资料",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/pwd/index",
+      "style": {
+        "navigationBarTitleText": "修改密码",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/setting/index",
+      "style": {
+        "navigationBarTitleText": "应用设置",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/help/index",
+      "style": {
+        "navigationBarTitleText": "常见问题",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/about/index",
+      "style": {
+        "navigationBarTitleText": "关于我们",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/common/webview/index",
+      "style": {
+        "navigationBarTitleText": "浏览网页"
+      }
+    },
+    {
+      "path": "pages/common/textview/index",
+      "style": {
+        "navigationBarTitleText": "浏览文本"
+      }
+    },
+    {
+      "path": "pages/goods/index",
+      "style": {
+        "navigationBarTitleText": "兑换物资",
+        "navigationBarBackgroundColor": "#f26b1d",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/goods/detail",
+      "style": {
+        "navigationBarTitleText": "商品详情",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/notice/index",
+      "style": {
+        "navigationBarTitleText": "公益服务",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/notice/detail",
+      "style": {
+        "navigationBarTitleText": "活动详情",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/orderRecord/index",
+      "style": {
+        "navigationBarTitleText": "记录详情",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/orderRecord/detail",
+      "style": {
+        "navigationBarTitleText": "兑换详情",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+	{
+	  "path": "pages/mine/signupRecord/index",
+	  "style": {
+	    "navigationBarTitleText": "报名记录",
+	    "navigationBarBackgroundColor": "#f26b1d",
+	    "navigationBarTextStyle": "white"
+	  }
+	},
+    {
+      "path": "pages/mine/pointsRecord/index",
+      "style": {
+        "navigationBarTitleText": "积分明细",
+		"navigationBarBackgroundColor": "#f26b1d",
+		"navigationBarTextStyle": "white"
+      }
+    },
+	{
+	  "path": "pages/mine/orderRecord/list",
+	  "style": {
+	    "navigationBarTitleText": "记录列表",
+	    "navigationBarBackgroundColor": "#f26b1d",
+	    "navigationBarTextStyle": "white"
+	  }
+	}
+  ],
+  "tabBar": {
+    "color": "#000000",
+    "selectedColor": "#000000",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index",
+        "iconPath": "static/images/tabbar/home.png",
+        "selectedIconPath": "static/images/tabbar/home_.png",
+        "text": "首页"
+      },
+      /*{
+        "pagePath": "pages/work/index",
+        "iconPath": "static/images/tabbar/work.png",
+        "selectedIconPath": "static/images/tabbar/work_.png",
+        "text": "工作台"
+      },*/
+      {
+        "pagePath": "pages/mine/index",
+        "iconPath": "static/images/tabbar/mine.png",
+        "selectedIconPath": "static/images/tabbar/mine_.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "RuoYi",
+    "navigationBarBackgroundColor": "#FFFFFF"
+  }
+}

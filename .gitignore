@@ -1,0 +1,10 @@
+node_modules/
+target/
+dist/
+unpackage/
+logs/
+demo-uploads/
+.env
+.env.local
+.env.*.local
+.DS_Store

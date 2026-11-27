@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ruoyi.system.mapper.SupermarketItemMapper">
+
+    <resultMap type="SupermarketItem" id="SupermarketItemResult">
+        <result property="itemId" column="item_id" />
+        <result property="itemName" column="item_name" />
+        <result property="imageUrl" column="image_url" />
+        <result property="category" column="category" />
+        <result property="brand" column="brand" />
+        <result property="communityName" column="community_name" />
+        <result property="productionDate" column="production_date" />
+        <result property="expirationDate" column="expiration_date" />
+        <result property="price" column="price" />
+        <result property="stock" column="stock" />
+        <result property="status" column="status" />
+        <result property="specialForCare" column="special_for_care" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+        <result property="salesCount" column="sales_count"/>
+    </resultMap>
+
+    <sql id="selectSupermarketItemVo">
+        select
+            item_id,
+            item_name,
+            image_url,
+            category,
+            brand,
+            community_name,
+            production_date,
+            expiration_date,
+            price,
+            stock,
+            sales_count,
+            status,
+            special_for_care,
+            remark,
+            create_time,
+            update_time
+        from supermarket_item
+    </sql>
+
+    <select id="selectSupermarketItemList" parameterType="SupermarketItem" resultMap="SupermarketItemResult">
+        <include refid="selectSupermarketItemVo"/>
+        <where>
+            <if test="itemName != null and itemName != ''">
+                and item_name like concat('%', #{itemName}, '%')
+            </if>
+
+            <if test="category != null and category != ''">
+                and category = #{category}
+            </if>
+
+            <if test="brand != null and brand != ''">
+                and brand like concat('%', #{brand}, '%')
+            </if>
+
+            <if test="communityName != null and communityName != ''">
+                and community_name like concat('%', #{communityName}, '%')
+            </if>
+
+            <if test="productionDate != null">
+                and production_date = #{productionDate}
+            </if>
+
+            <if test="expirationDate != null">
+                and expiration_date = #{expirationDate}
+            </if>
+
+            <if test="price != null">
+                and price = #{price}
+            </if>
+
+            <if test="stock != null">
+                and stock = #{stock}
+            </if>
+
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+
+            <if test="specialForCare != null and specialForCare != ''">
+                and special_for_care = #{specialForCare}
+            </if>
+        </where>
+        order by create_time desc, item_id desc
+    </select>
+
+    <!--
+        App端查询可兑换物资列表
+        只返回：
+        1. 已上架 status = 1
+        2. 兑换物资 special_for_care = 0
+        3. 当前用户所在社区物资 + 全部社区物资
+    -->
+    <select id="selectAppSupermarketItemList" parameterType="SupermarketItem" resultMap="SupermarketItemResult">
+        <include refid="selectSupermarketItemVo"/>
+        <where>
+            and status = '1'
+            and special_for_care = '0'
+
+            <if test="itemName != null and itemName != ''">
+                and item_name like concat('%', #{itemName}, '%')
+            </if>
+
+            <if test="category != null and category != ''">
+                and category = #{category}
+            </if>
+
+            <if test="communityName != null and communityName != ''">
+                and (
+                community_name is null
+                or community_name = ''
+                or community_name = '全部社区'
+                or community_name = #{communityName}
+                )
+            </if>
+
+            <if test="communityName == null or communityName == ''">
+                and (
+                community_name is null
+                or community_name = ''
+                or community_name = '全部社区'
+                )
+            </if>
+        </where>
+        order by create_time desc, item_id desc
+    </select>
+
+    <select id="selectSupermarketItemByItemId" parameterType="Long" resultMap="SupermarketItemResult">
+        <include refid="selectSupermarketItemVo"/>
+        where item_id = #{itemId}
+    </select>
+
+    <insert id="insertSupermarketItem" parameterType="SupermarketItem" useGeneratedKeys="true" keyProperty="itemId">
+        insert into supermarket_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="itemName != null and itemName != ''">item_name,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="category != null">category,</if>
+            <if test="brand != null">brand,</if>
+            <if test="communityName != null">community_name,</if>
+            <if test="productionDate != null">production_date,</if>
+            <if test="expirationDate != null">expiration_date,</if>
+            <if test="price != null">price,</if>
+            <if test="stock != null">stock,</if>
+            <if test="status != null">status,</if>
+            <if test="specialForCare != null">special_for_care,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="salesCount != null">sales_count,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="itemName != null and itemName != ''">#{itemName},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="category != null">#{category},</if>
+            <if test="brand != null">#{brand},</if>
+            <if test="communityName != null">#{communityName},</if>
+            <if test="productionDate != null">#{productionDate},</if>
+            <if test="expirationDate != null">#{expirationDate},</if>
+            <if test="price != null">#{price},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="status != null">#{status},</if>
+            <if test="specialForCare != null">#{specialForCare},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="salesCount != null">#{salesCount},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSupermarketItem" parameterType="SupermarketItem">
+        update supermarket_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="itemName != null and itemName != ''">item_name = #{itemName},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="communityName != null">community_name = #{communityName},</if>
+            <if test="productionDate != null">production_date = #{productionDate},</if>
+            <if test="expirationDate != null">expiration_date = #{expirationDate},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="specialForCare != null">special_for_care = #{specialForCare},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="salesCount != null">sales_count = #{salesCount},</if>
+        </trim>
+        where item_id = #{itemId}
+    </update>
+
+    <delete id="deleteSupermarketItemByItemId" parameterType="Long">
+        delete from supermarket_item where item_id = #{itemId}
+    </delete>
+
+    <delete id="deleteSupermarketItemByItemIds" parameterType="String">
+        delete from supermarket_item where item_id in
+        <foreach item="itemId" collection="array" open="(" separator="," close=")">
+            #{itemId}
+        </foreach>
+    </delete>
+
+    <!-- 增加商品销量：兑换成功时调用 -->
+    <update id="increaseSalesCount">
+        update supermarket_item
+        set sales_count = ifnull(sales_count, 0) + #{quantity}
+        where item_id = #{itemId}
+    </update>
+
+    <!-- 减少商品销量：删除兑换记录时调用，防止销量变成负数 -->
+    <update id="reduceSalesCount">
+        update supermarket_item
+        set sales_count = greatest(ifnull(sales_count, 0) - #{quantity}, 0)
+        where item_id = #{itemId}
+    </update>
+
+</mapper>

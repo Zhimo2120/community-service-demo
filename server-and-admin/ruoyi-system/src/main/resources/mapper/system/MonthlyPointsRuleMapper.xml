@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MonthlyPointsRuleMapper">
+    
+    <resultMap type="MonthlyPointsRule" id="MonthlyPointsRuleResult">
+        <result property="ruleId"    column="rule_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="points"    column="points"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectMonthlyPointsRuleVo">
+        select rule_id, user_id, user_name, points, status, remark, create_time, update_time from monthly_points_rule
+    </sql>
+
+    <select id="selectMonthlyPointsRuleList" parameterType="MonthlyPointsRule" resultMap="MonthlyPointsRuleResult">
+        <include refid="selectMonthlyPointsRuleVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+            <if test="points != null "> and points = #{points}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectMonthlyPointsRuleByRuleId" parameterType="Long" resultMap="MonthlyPointsRuleResult">
+        <include refid="selectMonthlyPointsRuleVo"/>
+        where rule_id = #{ruleId}
+    </select>
+
+    <insert id="insertMonthlyPointsRule" parameterType="MonthlyPointsRule" useGeneratedKeys="true" keyProperty="ruleId">
+        insert into monthly_points_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="points != null">points,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="points != null">#{points},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMonthlyPointsRule" parameterType="MonthlyPointsRule">
+        update monthly_points_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where rule_id = #{ruleId}
+    </update>
+
+    <delete id="deleteMonthlyPointsRuleByRuleId" parameterType="Long">
+        delete from monthly_points_rule where rule_id = #{ruleId}
+    </delete>
+
+    <delete id="deleteMonthlyPointsRuleByRuleIds" parameterType="String">
+        delete from monthly_points_rule where rule_id in 
+        <foreach item="ruleId" collection="array" open="(" separator="," close=")">
+            #{ruleId}
+        </foreach>
+    </delete>
+</mapper>

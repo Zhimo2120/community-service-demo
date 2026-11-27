@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ruoyi.system.mapper.AidOrderMapper">
+
+    <resultMap type="AidOrder" id="AidOrderResult">
+        <result property="orderId" column="order_id" />
+        <result property="orderNo" column="order_no" />
+        <result property="userId" column="user_id" />
+        <result property="itemId" column="item_id" />
+        <result property="quantity" column="quantity" />
+        <result property="receiverName" column="receiver_name" />
+        <result property="distributorName" column="distributor_name" />
+        <result property="receivedItems" column="received_items" />
+        <result property="receiveTime" column="receive_time" />
+        <result property="receiveLocation" column="receive_location" />
+        <result property="receivePhoto" column="receive_photo" />
+        <result property="orderStatus" column="order_status" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="selectAidOrderVo">
+        select
+            order_id,
+            order_no,
+            user_id,
+            item_id,
+            quantity,
+            receiver_name,
+            distributor_name,
+            received_items,
+            receive_time,
+            receive_location,
+            receive_photo,
+            order_status,
+            create_by,
+            create_time,
+            update_by,
+            update_time,
+            remark
+        from aid_order
+    </sql>
+
+    <select id="selectAidOrderList" parameterType="AidOrder" resultMap="AidOrderResult">
+        <include refid="selectAidOrderVo"/>
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                and order_no = #{orderNo}
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="itemId != null">
+                and item_id = #{itemId}
+            </if>
+            <if test="quantity != null">
+                and quantity = #{quantity}
+            </if>
+            <if test="receiverName != null and receiverName != ''">
+                and receiver_name like concat('%', #{receiverName}, '%')
+            </if>
+            <if test="distributorName != null and distributorName != ''">
+                and distributor_name like concat('%', #{distributorName}, '%')
+            </if>
+            <if test="receivedItems != null and receivedItems != ''">
+                and received_items like concat('%', #{receivedItems}, '%')
+            </if>
+            <if test="receiveTime != null">
+                and receive_time = #{receiveTime}
+            </if>
+            <if test="receiveLocation != null and receiveLocation != ''">
+                and receive_location like concat('%', #{receiveLocation}, '%')
+            </if>
+            <if test="orderStatus != null and orderStatus != ''">
+                and order_status = #{orderStatus}
+            </if>
+        </where>
+        order by create_time desc, order_id desc
+    </select>
+
+    <select id="selectAidOrderByOrderId" parameterType="Long" resultMap="AidOrderResult">
+        <include refid="selectAidOrderVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <insert id="insertAidOrder" parameterType="AidOrder" useGeneratedKeys="true" keyProperty="orderId">
+        insert into aid_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="itemId != null">item_id,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="receiverName != null and receiverName != ''">receiver_name,</if>
+            <if test="distributorName != null">distributor_name,</if>
+            <if test="receivedItems != null">received_items,</if>
+            <if test="receiveTime != null">receive_time,</if>
+            <if test="receiveLocation != null">receive_location,</if>
+            <if test="receivePhoto != null">receive_photo,</if>
+            <if test="orderStatus != null">order_status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="userId != null">user_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="itemId != null">#{itemId},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="receiverName != null and receiverName != ''">#{receiverName},</if>
+            <if test="distributorName != null">#{distributorName},</if>
+            <if test="receivedItems != null">#{receivedItems},</if>
+            <if test="receiveTime != null">#{receiveTime},</if>
+            <if test="receiveLocation != null">#{receiveLocation},</if>
+            <if test="receivePhoto != null">#{receivePhoto},</if>
+            <if test="orderStatus != null">#{orderStatus},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="userId != null">#{userId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAidOrder" parameterType="AidOrder">
+        update aid_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="itemId != null">item_id = #{itemId},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="receiverName != null and receiverName != ''">receiver_name = #{receiverName},</if>
+            <if test="distributorName != null">distributor_name = #{distributorName},</if>
+            <if test="receivedItems != null">received_items = #{receivedItems},</if>
+            <if test="receiveTime != null">receive_time = #{receiveTime},</if>
+            <if test="receiveLocation != null">receive_location = #{receiveLocation},</if>
+            <if test="receivePhoto != null">receive_photo = #{receivePhoto},</if>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteAidOrderByOrderId" parameterType="Long">
+        delete from aid_order where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteAidOrderByOrderIds" parameterType="String">
+        delete from aid_order where order_id in
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+
+</mapper>

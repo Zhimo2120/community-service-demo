@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UserPointsMapper">
+    
+    <resultMap type="UserPoints" id="UserPointsResult">
+        <result property="pointsId"    column="points_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userName"    column="user_name"    />
+        <result property="points"    column="points"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectUserPointsVo">
+        select points_id, user_id, user_name, points, create_by, create_time, update_by, update_time, remark from user_points
+    </sql>
+
+    <select id="selectUserPointsList" parameterType="UserPoints" resultMap="UserPointsResult">
+        <include refid="selectUserPointsVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectUserPointsByPointsId" parameterType="Long" resultMap="UserPointsResult">
+        <include refid="selectUserPointsVo"/>
+        where points_id = #{pointsId}
+    </select>
+
+    <insert id="insertUserPoints" parameterType="UserPoints" useGeneratedKeys="true" keyProperty="pointsId">
+        insert into user_points
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null">user_name,</if>
+            <if test="points != null">points,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null">#{userName},</if>
+            <if test="points != null">#{points},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUserPoints" parameterType="UserPoints">
+        update user_points
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where points_id = #{pointsId}
+    </update>
+
+    <delete id="deleteUserPointsByPointsId" parameterType="Long">
+        delete from user_points where points_id = #{pointsId}
+    </delete>
+
+    <delete id="deleteUserPointsByPointsIds" parameterType="String">
+        delete from user_points where points_id in 
+        <foreach item="pointsId" collection="array" open="(" separator="," close=")">
+            #{pointsId}
+        </foreach>
+    </delete>
+</mapper>
